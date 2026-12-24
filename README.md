@@ -30,9 +30,9 @@ scheduled job, or expose them over HTTP. The same endpoint serves JSON to
 monitors and a dashboard to browsers.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/images/dashboard-light.png">
-  <img src="docs/images/dashboard-light.png" alt="Service health dashboard showing a payment gateway timeout and passing PostgreSQL and Redis checks." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wangsha/python-healthcheck/main/docs/images/dashboard-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wangsha/python-healthcheck/main/docs/images/dashboard-light.png">
+  <img src="https://raw.githubusercontent.com/wangsha/python-healthcheck/main/docs/images/dashboard-light.png" alt="Service health dashboard showing a payment gateway timeout and passing PostgreSQL and Redis checks." width="100%">
 </picture>
 
 ## Try the demo
