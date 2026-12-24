@@ -554,8 +554,8 @@ uv build
 
 To inspect uncovered lines and generate the same report used by Codecov, run
 `uv run --no-sync python -m pytest --cov --cov-report=term-missing --cov-report=xml:coverage.xml`.
-The coverage job uploads only `coverage.xml`. Configure `CODECOV_TOKEN` as a
-GitHub Actions repository secret for authenticated uploads.
+The coverage job uploads only `coverage.xml` to Codecov. It authenticates
+with GitHub Actions OIDC, so no Codecov secret is needed.
 
 CI exercises the installed package on Python 3.10 through 3.15. To reproduce
 that check locally, run `uv sync --locked --no-dev --group test --extra all --no-editable` followed by
@@ -616,9 +616,3 @@ to add a contributor.
 Released under the [MIT license](LICENSE.txt).
 
 Copyright © 2026–present Sha and python-healthcheck contributors.
-
-**FOSSA license report** · First scan pending.
-
-<!-- Replace the pending notice with this live card after the first public FOSSA scan.
-[![FOSSA license status for python-healthcheck](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fwangsha%2Fpython-healthcheck.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fwangsha%2Fpython-healthcheck?ref=badge_large)
--->

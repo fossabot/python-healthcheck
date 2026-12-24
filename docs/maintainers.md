@@ -13,7 +13,8 @@
    Configure a [PyPI pending trusted publisher](https://pypi.org/manage/account/publishing/)
    for `python-healthcheck`, owner `wangsha`, repository `python-healthcheck`,
    workflow `publish.yml` and environment `pypi`. No PyPI token is needed.
-4. Configure `CODECOV_TOKEN` for authenticated uploads. OpenSSF Scorecard
+4. Keep `id-token: write` on the CI coverage job for Codecov OIDC authentication.
+   No Codecov secret is needed. OpenSSF Scorecard
    uploads SARIF to GitHub and publishes public scores for this public project.
 
 ## Releases
