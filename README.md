@@ -8,6 +8,7 @@
   <img alt="Async support" src="https://img.shields.io/badge/async-supported-00796B">
   <a href="https://app.codecov.io/gh/wangsha/python-healthcheck"><img alt="Codecov coverage" src="https://codecov.io/gh/wangsha/python-healthcheck/branch/main/graph/badge.svg"></a>
   <a href="LICENSE.txt"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-brightgreen.svg"></a>
+<a href="https://app.fossa.com/projects/git%2Bgithub.com%2Fwangsha%2Fpython-healthcheck?ref=badge_shield" alt="FOSSA Status"><img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2Fwangsha%2Fpython-healthcheck.svg?type=shield"/></a>
 </p>
 
 <p align="center">
@@ -34,6 +35,9 @@ monitors and a dashboard to browsers.
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wangsha/python-healthcheck/main/docs/images/dashboard-light.png">
   <img src="https://raw.githubusercontent.com/wangsha/python-healthcheck/main/docs/images/dashboard-light.png" alt="Service health dashboard showing a payment gateway timeout and passing PostgreSQL and Redis checks." width="100%">
 </picture>
+
+
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fwangsha%2Fpython-healthcheck.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fwangsha%2Fpython-healthcheck?ref=badge_large)
 
 ## Try the demo
 
