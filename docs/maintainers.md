@@ -22,8 +22,8 @@
 Store a push-only [FOSSA token](https://docs.fossa.com/docs/integrations/github-actions)
 as the repository Actions secret `FOSSA_API_KEY`. Run **FOSSA license scan**
 on `main` after adding the secret. Subsequent pushes to `main` analyze the
-locked dependencies and check FOSSA policies. Without the secret, pushes
-warn and skip analysis, and manual runs fail.
+locked dependencies and check FOSSA policies. Without the secret, the workflow
+fails before analysis on both pushes and manual runs.
 
 ## Releases
 
