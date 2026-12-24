@@ -1,5 +1,12 @@
 # Healthcheck Changelog
 
+## [1.4.2](https://github.com/wangsha/python-healthcheck/compare/v1.4.1...v1.4.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* load dashboard screenshots on PyPI using absolute URLs ([6c73d13](https://github.com/wangsha/python-healthcheck/commit/6c73d13e1e5ba58917ab4dd88ef1cb9886f1bfe5))
+
 ## [1.4.1](https://github.com/wangsha/python-healthcheck/compare/v1.4.0...v1.4.1) (2026-12-24)
 
 
