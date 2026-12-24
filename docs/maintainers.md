@@ -18,6 +18,11 @@
 
 ## Releases
 
+Use `docs:` or `docs(scope):` for documentation-only changes. Release Please
+uses commit types, so a `fix:` commit that edits only Markdown still triggers
+a patch release. Ordinary `docs:` commits neither trigger a release nor appear
+in release notes.
+
 Review the release PR, including the version in `pyproject.toml` and `uv.lock`.
 After merge, Release Please tags the commit and creates a GitHub release.
 The same workflow tests and builds the tagged revision before the isolated
