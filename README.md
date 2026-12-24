@@ -3,6 +3,7 @@
 <p align="center"><strong>Python health checks for scripts, Flask, FastAPI and Django.</strong></p>
 
 <p align="center">
+  <a href="https://pypi.org/project/python-healthcheck/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/python-healthcheck"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB">
   <img alt="Async support" src="https://img.shields.io/badge/async-supported-00796B">
   <a href="https://app.codecov.io/gh/wangsha/python-healthcheck"><img alt="Codecov coverage" src="https://codecov.io/gh/wangsha/python-healthcheck/branch/main/graph/badge.svg"></a>
@@ -36,14 +37,14 @@ monitors and a dashboard to browsers.
 
 ## Try the demo
 
-After the first PyPI release, run the dashboard with [uv](https://docs.astral.sh/uv/)
+Run the dashboard with [uv](https://docs.astral.sh/uv/)
 from any directory, without cloning the repository.
 
 ```sh
 uvx python-healthcheck demo
 ```
 
-**From a checkout** (available now), run `uv run demo.py` in the project root.
+From a checkout, run `uv run demo.py` in the project root.
 
 Open [the dashboard](http://127.0.0.1:8080/healthcheck) and enter `demo123`
 to reveal the simulated payment gateway timeout. HTTP 500 is intentional.
@@ -68,26 +69,26 @@ Flask extra. Your project's dependencies stay unchanged.
 | Demo on another port | `uvx python-healthcheck demo --port 9000` |
 | CLI help | `uvx python-healthcheck --help` |
 
-With pip, install `python -m pip install ".[flask]"` in a virtual environment
+With pip, run `python -m pip install "python-healthcheck[flask]"` in a virtual environment
 and run `python-healthcheck demo`.
 
 ## Quick start
 
 ### 1. Choose your installation
 
-Use Python 3.10 or newer in a clean virtual environment. These commands install
-from the project root while the first PyPI release is pending.
+Install [python-healthcheck from PyPI](https://pypi.org/project/python-healthcheck/)
+in a virtual environment with Python 3.10 or newer. Choose the command for your use case.
 
-| Use case | Local installation | Distribution |
-| --- | --- | --- |
-| Standalone scripts and workers | `python -m pip install .` | `python-healthcheck` |
-| Flask | `python -m pip install ".[flask]"` | `python-healthcheck[flask]` |
-| FastAPI | `python -m pip install ".[fastapi]"` | `python-healthcheck[fastapi]` |
-| Django | `python -m pip install ".[django]"` | `python-healthcheck[django]` |
-| Prometheus metrics | `python -m pip install ".[prometheus]"` | `python-healthcheck[prometheus]` |
-| OpenTelemetry metrics and traces | `python -m pip install ".[opentelemetry]"` | `python-healthcheck[opentelemetry]` |
-| Redis shared cache | `python -m pip install ".[redis]"` | `python-healthcheck[redis]` |
-| All runtime integrations | `python -m pip install ".[all]"` | `python-healthcheck[all]` |
+| Use case | Installation |
+| --- | --- |
+| Standalone scripts and workers | `python -m pip install python-healthcheck` |
+| Flask | `python -m pip install "python-healthcheck[flask]"` |
+| FastAPI | `python -m pip install "python-healthcheck[fastapi]"` |
+| Django | `python -m pip install "python-healthcheck[django]"` |
+| Prometheus metrics | `python -m pip install "python-healthcheck[prometheus]"` |
+| OpenTelemetry metrics and traces | `python -m pip install "python-healthcheck[opentelemetry]"` |
+| Redis shared cache | `python -m pip install "python-healthcheck[redis]"` |
+| All runtime integrations | `python -m pip install "python-healthcheck[all]"` |
 
 The standalone runner uses the Python standard library, plus `tomli` on
 Python 3.10 for version discovery. Each web extra adds the dashboard and

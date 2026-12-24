@@ -10,12 +10,12 @@ JSON-serializable result. Use a unique function name for each dependency.
 - [Maintainer guide](maintainers.md) — testing, repository setup and publishing
 
 [Try the demo](../README.md#try-the-demo) with `uv run demo.py` from a checkout
-or `uvx python-healthcheck demo` once the package is on PyPI.
+or `uvx python-healthcheck demo`.
 
 ## First check
 
-From a local checkout, install with `python -m pip install .`. Select a web
-extra such as `python -m pip install ".[flask]"` to serve the dashboard.
+Install with `python -m pip install python-healthcheck`. Select a web
+extra such as `python -m pip install "python-healthcheck[flask]"` to serve the dashboard.
 
 ```python
 from shutil import disk_usage
