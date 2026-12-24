@@ -1,0 +1,37 @@
+name: FOSSA license scan
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    if: github.repository == 'wangsha/python-healthcheck' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check FOSSA configuration
+        id: config
+        env:
+          HAS_KEY: ${{ secrets.FOSSA_API_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != true ]; then
+            echo "::warning::Set FOSSA_API_KEY in repository secrets to enable scanning."
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
+          fi
+          echo "enabled=$HAS_KEY" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.config.outputs.enabled == 'true'
+        with:
+          persist-credentials: false
+      - name: Analyze dependencies and check FOSSA policies
+        if: steps.config.outputs.enabled == 'true'
+        uses: fossas/fossa-action@29693cc50323968e039056be419b32989fc5880c # v2.0.0
+        with:
+          api-key: ${{ secrets.FOSSA_API_KEY }}
+          pinned-cli-version: v3.24.1
+          run-tests: true

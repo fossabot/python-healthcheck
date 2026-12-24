@@ -17,6 +17,14 @@
    No Codecov secret is needed. OpenSSF Scorecard
    uploads SARIF to GitHub and publishes public scores for this public project.
 
+## License scanning
+
+Store a push-only [FOSSA token](https://docs.fossa.com/docs/integrations/github-actions)
+as the repository Actions secret `FOSSA_API_KEY`. Run **FOSSA license scan**
+on `main` after adding the secret. Subsequent pushes to `main` analyze the
+locked dependencies and check FOSSA policies. Without the secret, pushes
+warn and skip analysis, and manual runs fail.
+
 ## Releases
 
 Use `docs:` or `docs(scope):` for documentation-only changes. Release Please
