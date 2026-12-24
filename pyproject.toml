@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "python-healthcheck"
-version = "1.4.0"
+version = "1.4.1"
 description = "Python health checks with optional Flask, FastAPI and Django dashboards"
 readme = "README.md"
 requires-python = ">=3.10"

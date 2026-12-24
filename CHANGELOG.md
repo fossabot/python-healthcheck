@@ -1,5 +1,12 @@
 # Healthcheck Changelog
 
+## [1.4.1](https://github.com/wangsha/python-healthcheck/compare/v1.4.0...v1.4.1) (2026-12-24)
+
+
+### Documentation
+
+* show PyPI installation and demo commands ([11dbe64](https://github.com/wangsha/python-healthcheck/commit/11dbe646174dc58b0e98d3e113acb0dff3b6171b))
+
 ### 1.4.0
 
 - Launch the local dashboard with `uvx python-healthcheck demo` or `uv run demo.py`.
