@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked --no-dev --group test --extra all --no-editable
+      # Import the installed package so a missing dashboard template fails CI.
+      - run: uv run --no-sync python -I -m pytest --import-mode=importlib
+      - name: Test FastAPI and Django without Flask or Werkzeug
+        if: matrix.python == '3.14'
+        run: |
+          for framework in fastapi django; do
+            uv sync --locked --no-dev --group test --extra "$framework" --no-editable
+            uv run --no-sync python -I -c 'from importlib.util import find_spec; assert not find_spec("werkzeug") and not find_spec("flask")'
+            uv run --no-sync python -I -m pytest --import-mode=importlib tests/test_unit/test_integrations.py -k "$framework"
+          done
+      - if: matrix.python == '3.15'
+        run: |
+          uv run --isolated --locked --only-group lint ruff check .
+          uv run --isolated --locked --only-group lint ruff format --check .
+          uv build
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.14"
+      - run: uv sync --locked --no-dev --group test --extra all
+      - name: Generate coverage report
+        run: uv run --no-sync python -m pytest --cov --cov-report=term-missing --cov-report=xml:coverage.xml
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml
+          disable_search: true
+          fail_ci_if_error: false
+      - name: SonarQube Cloud
+        if: >-
+          vars.SONAR_ORGANIZATION != '' && vars.SONAR_PROJECT_KEY != '' &&
+          (github.event_name == 'push' ||
+           (github.event.pull_request.head.repo.full_name == github.repository &&
+            github.actor != 'dependabot[bot]'))
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >-
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}

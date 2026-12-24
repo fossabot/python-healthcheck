@@ -1,0 +1,26 @@
+{
+  "projectName": "python-healthcheck",
+  "projectOwner": "wangsha",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["README.md"],
+  "imageSize": 72,
+  "commit": false,
+  "contributorsPerLine": 6,
+  "contributors": [
+    {
+      "login": "frankstratton",
+      "name": "Frank Stratton",
+      "avatar_url": "https://avatars.githubusercontent.com/u/293509?v=4",
+      "profile": "https://github.com/frankstratton",
+      "contributions": ["code", "doc"]
+    },
+    {
+      "login": "wangsha",
+      "name": "Sha",
+      "avatar_url": "https://avatars.githubusercontent.com/u/221029?v=4",
+      "profile": "https://github.com/wangsha",
+      "contributions": ["maintenance", "code", "doc", "test"]
+    }
+  ]
+}
